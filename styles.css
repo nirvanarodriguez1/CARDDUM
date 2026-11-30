@@ -1,0 +1,189 @@
+/* ---------- Colores y tipografías (cámbialos aquí) ---------- */
+:root {
+  --mar: #0a2f38;        /* azul verdoso profundo */
+  --mar-medio: #14505a;
+  --espuma: #eef5f2;     /* fondo claro */
+  --texto: #12303a;
+  --limon: #f1d84b;      /* acento para precios y botones */
+
+  --fuente-titulos: "Bricolage Grotesque", Georgia, serif;
+  --fuente-texto: "Figtree", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem; /* para que el menú fijo no tape los títulos */
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--texto);
+  background: var(--espuma);
+}
+
+h1, h2, h3 { font-family: var(--fuente-titulos); line-height: 1.1; margin: 0; }
+p { margin: 0 0 1rem; max-width: 62ch; }
+a { color: inherit; }
+
+:focus-visible { outline: 3px solid var(--limon); outline-offset: 3px; }
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-block;
+  padding: .75rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+.btn-claro { background: var(--limon); color: var(--mar); }
+.btn-borde { border-color: var(--espuma); color: var(--espuma); }
+.btn-claro:hover { background: #fff; }
+.btn-borde:hover { background: var(--espuma); color: var(--mar); }
+
+/* ---------- Menú de navegación ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .9rem 1.5rem;
+  background: var(--mar);
+  color: var(--espuma);
+}
+.logo {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+.menu { display: flex; align-items: center; gap: 1.6rem; }
+.menu a:not(.btn) { text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
+.menu a:not(.btn):hover,
+.menu a.activo { border-bottom-color: var(--limon); }
+.btn-nav { background: var(--limon); color: var(--mar); padding: .5rem 1.1rem; }
+
+.nav-toggle {
+  display: none;
+  position: relative;
+  width: 44px; height: 44px;
+  background: none; border: 0; color: inherit; cursor: pointer;
+}
+.nav-toggle span,
+.nav-toggle span::before,
+.nav-toggle span::after {
+  position: absolute;
+  left: 11px;
+  width: 22px; height: 2px;
+  background: currentColor;
+  content: "";
+}
+.nav-toggle span { top: 21px; }
+.nav-toggle span::before { left: 0; top: -7px; }
+.nav-toggle span::after  { left: 0; top: 7px; }
+
+/* ---------- Portada ---------- */
+/* Para poner tu foto: guárdala como img/portada.jpg */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  padding: 4rem 1.5rem 9rem;
+  color: var(--espuma);
+  background:
+    linear-gradient(180deg, rgba(10,47,56,.72), rgba(10,47,56,.9)),
+    url("../img/portada.jpg") center / cover no-repeat,
+    var(--mar);
+}
+.hero-contenido { max-width: 1080px; width: 100%; margin: 0 auto; }
+.hero h1 {
+  font-size: clamp(4.5rem, 18vw, 12rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: .9;
+}
+.hero-frase {
+  margin-top: 1.2rem;
+  font-size: clamp(1.2rem, 3vw, 1.7rem);
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+}
+.hero-acciones { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+
+/* Olas */
+.olas { position: absolute; left: 0; right: 0; bottom: -1px; height: 90px; overflow: hidden; }
+.ola { position: absolute; bottom: 0; left: 0; width: 200%; height: 100%; }
+.ola-fondo  { fill: var(--mar-medio); animation: mover 26s linear infinite; }
+.ola-frente { fill: var(--espuma);    animation: mover 16s linear infinite reverse; }
+@keyframes mover { to { transform: translateX(-50%); } }
+
+/* ---------- Secciones ---------- */
+.seccion { padding: 5rem 1.5rem; }
+.seccion-oscura { background: var(--mar); color: var(--espuma); }
+.contenedor { max-width: 1080px; margin: 0 auto; }
+.seccion h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: .6rem; }
+.nota { opacity: .8; margin-bottom: 1.8rem; }
+
+/* ---------- Carta ---------- */
+.categorias { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2.2rem; }
+.categorias button {
+  font: inherit; font-weight: 600;
+  padding: .55rem 1.2rem;
+  border-radius: 999px;
+  border: 2px solid var(--mar);
+  background: transparent; color: var(--mar);
+  cursor: pointer;
+}
+.categorias button:hover { background: #dcebe6; }
+.categorias button[aria-pressed="true"] { background: var(--mar); color: var(--espuma); }
+
+.platos { list-style: none; margin: 0; padding: 0; columns: 2 380px; column-gap: 3.5rem; }
+.plato { break-inside: avoid; margin-bottom: 1.7rem; }
+.plato-linea { display: flex; align-items: baseline; gap: .6rem; }
+.plato h3 { font-size: 1.25rem; font-weight: 700; }
+.puntos { flex: 1; border-bottom: 2px dotted rgba(18,48,58,.4); transform: translateY(-.25em); }
+.precio { background: var(--limon); padding: .05em .5em; border-radius: 4px; font-weight: 600; white-space: nowrap; }
+.plato p { margin: .3rem 0 0; opacity: .85; }
+
+/* ---------- Nosotros ---------- */
+.columnas { display: grid; gap: 3rem; grid-template-columns: 1.6fr 1fr; align-items: start; }
+.redes { display: flex; flex-direction: column; gap: .6rem; }
+.redes h3 { font-size: 1.3rem; margin-bottom: .3rem; }
+.redes a { color: var(--limon); font-weight: 600; width: fit-content; }
+
+/* ---------- Contacto ---------- */
+.datos { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 1.5rem; }
+.datos h3 { font-size: 1.2rem; margin-bottom: .4rem; }
+.datos a { font-weight: 600; }
+
+/* ---------- Pie ---------- */
+.pie { background: var(--mar); color: var(--espuma); padding: 1.6rem 1.5rem; text-align: center; }
+.pie p { margin: 0 auto; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  .nav-toggle { display: block; }
+  .menu {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: flex-start; gap: 1rem;
+    padding: 1.2rem 1.5rem 1.6rem;
+    background: var(--mar);
+    display: none;
+  }
+  .menu.open { display: flex; }
+  .columnas { grid-template-columns: 1fr; }
+  .hero { padding-bottom: 7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ola { animation: none; }
+}

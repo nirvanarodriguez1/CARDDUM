@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardum | Cocina de pescado</title>
+  <meta name="description" content="Cardum, cocina de pescado. Mira la carta y reserva tu mesa.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- MENÚ DE NAVEGACIÓN -->
+  <header class="nav">
+    <a href="#inicio" class="logo">Cardum</a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false"
+            aria-controls="menu" aria-label="Abrir menú"><span></span></button>
+
+    <nav id="menu" class="menu" aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#carta">Carta</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+      <!-- Cambia XXXXXXXXXX por el número de WhatsApp del restaurante -->
+      <a href="https://wa.me/57XXXXXXXXXX" class="btn btn-nav">Reservar</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PORTADA -->
+    <section id="inicio" class="hero">
+      <div class="hero-contenido">
+        <h1>Cardum</h1>
+        <p class="hero-frase">Cocina de pescado, del mar a tu mesa.</p>
+        <div class="hero-acciones">
+          <a href="#carta" class="btn btn-claro">Ver la carta</a>
+          <a href="https://wa.me/57XXXXXXXXXX" class="btn btn-borde">Reservar por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="olas" aria-hidden="true">
+        <svg class="ola ola-fondo" viewBox="0 0 2400 120" preserveAspectRatio="none">
+          <path d="M0,60 C100,20 200,20 300,60 S500,100 600,60 S800,20 900,60 S1100,100 1200,60 S1400,20 1500,60 S1700,100 1800,60 S2000,20 2100,60 S2300,100 2400,60 V120 H0 Z"/>
+        </svg>
+        <svg class="ola ola-frente" viewBox="0 0 2400 120" preserveAspectRatio="none">
+          <path d="M0,60 C100,20 200,20 300,60 S500,100 600,60 S800,20 900,60 S1100,100 1200,60 S1400,20 1500,60 S1700,100 1800,60 S2000,20 2100,60 S2300,100 2400,60 V120 H0 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- CARTA -->
+    <section id="carta" class="seccion seccion-clara">
+      <div class="contenedor">
+        <h2>La carta</h2>
+        <p class="nota">Precios en pesos colombianos. Pregunta por el plato del día.</p>
+
+        <!-- Los botones de categoría y los platos los crea js/main.js -->
+        <div class="categorias" id="categorias" role="group" aria-label="Categorías de la carta"></div>
+        <ul class="platos" id="lista-carta" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" class="seccion seccion-oscura">
+      <div class="contenedor columnas">
+        <div>
+          <h2>Sobre Cardum</h2>
+          <p>Cardum es un lugar de comida de pescado. Cocinamos productos del mar con recetas sencillas, para compartir en mesa.</p>
+          <p>Estamos empezando y queremos que nos conozcas: síguenos en redes y cuéntanos qué te pareció tu visita.</p>
+        </div>
+        <div class="redes">
+          <h3>Síguenos</h3>
+          <!-- Cambia estos enlaces por los perfiles reales -->
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="seccion seccion-clara">
+      <div class="contenedor">
+        <h2>Visítanos</h2>
+        <div class="datos">
+          <div>
+            <h3>Dirección</h3>
+            <p>[Escribe aquí la dirección]</p>
+          </div>
+          <div>
+            <h3>Horario</h3>
+            <p>[Días y horas de atención]</p>
+          </div>
+          <div>
+            <h3>Reservas</h3>
+            <p><a href="https://wa.me/57XXXXXXXXXX">Escríbenos por WhatsApp</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>&copy; <span id="anio">2026</span> Cardum. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
